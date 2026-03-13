@@ -1,8 +1,10 @@
 import axios from './axios'
 import fetchRequest from './fetch'
 
-// export const SERVER_URL = 'http://localhost:5000'
-export const SERVER_URL = (import.meta.env.MODE === 'development') ? '/api' : 'https://server.pptist.cn'
+// 开发环境使用本地AI服务器，生产环境使用官方服务器
+export const SERVER_URL = (import.meta.env.MODE === 'development')
+  ? 'http://localhost:3000'
+  : 'https://server.pptist.cn'
 
 interface ImageSearchPayload {
   query: string;
@@ -85,7 +87,7 @@ export default {
       body: JSON.stringify({
         content,
         command,
-        model: 'GLM-4.5-Flash',
+        model: 'doubao-seed-2.0-pro',
         stream: true,
       }),
     })

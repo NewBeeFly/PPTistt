@@ -54,13 +54,19 @@
         </div>
         <div class="config-item">
           <div class="label">模型：</div>
-          <Select 
+          <Select
             class="config-content"
-            style="width: 190px;"
+            style="width: 200px;"
             v-model:value="model"
             :options="[
-              { label: 'GLM-4.7-Flash', value: 'glm-4.7-flash' },
-              { label: 'Doubao-Seed-1.6-Flash', value: 'doubao-seed-1.6-flash' },
+              { label: 'Doubao-Seed-2.0-Pro', value: 'doubao-seed-2.0-pro' },
+              { label: 'Doubao-Seed-2.0-Lite', value: 'doubao-seed-2.0-lite' },
+              { label: 'Doubao-Seed-2.0-Code', value: 'doubao-seed-2.0-code' },
+              { label: 'Doubao-Seed-Code', value: 'doubao-seed-code' },
+              { label: 'MiniMax-M2.5', value: 'minimax-m2.5' },
+              { label: 'GLM-4.7', value: 'glm-4.7' },
+              { label: 'DeepSeek-V3.2', value: 'deepseek-v3.2' },
+              { label: 'Kimi-K2.5', value: 'kimi-k2.5' },
             ]"
           />
         </div>
@@ -152,7 +158,7 @@ const loading = ref(false)
 const outlineCreating = ref(false)
 const overwrite = ref(true)
 const step = ref<'setup' | 'outline' | 'template'>('setup')
-const model = ref('glm-4.7-flash')
+const model = ref('doubao-seed-2.0-pro')
 const outlineRef = useTemplateRef<HTMLElement>('outlineRef')
 const inputRef = useTemplateRef<InstanceType<typeof Input>>('inputRef')
 
